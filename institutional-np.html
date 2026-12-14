@@ -1074,7 +1074,7 @@ footer.legal{font:13.5px/1.55 Inter,sans-serif;color:var(--mut)}
 /* embedded in unicitizens.org: the site supplies header, footer and related links; report its height to the parent */
 (function(){var e=false;try{e=window.self!==window.top}catch(x){e=true}
 if(!e)return;document.documentElement.classList.add('embedded');
-var s=document.createElement('style');s.textContent='.embedded body>footer{display:none}';document.head.appendChild(s);
+var s=document.createElement('style');s.textContent='.embedded body>footer{display:none}.embedded .cover .brand{visibility:hidden}';document.head.appendChild(s);
 var send=function(){parent.postMessage({type:'uc-height',h:document.documentElement.scrollHeight},'*')};
 new ResizeObserver(send).observe(document.body);window.addEventListener('load',send);setTimeout(send,1500);})();
 </script>
