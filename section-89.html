@@ -432,7 +432,7 @@ blockquote.proviso{margin:10px 0 0;grid-column:2;background:var(--bg);border-rad
   var embedded=false;try{embedded=window.self!==window.top}catch(e){embedded=true}
   if(embedded){document.documentElement.classList.add('embedded');
     var send=function(){parent.postMessage({type:'uc-height',h:document.documentElement.scrollHeight},'*')};
-    new ResizeObserver(send).observe(document.body);window.addEventListener('load',send);setTimeout(send,1500);}
+    new ResizeObserver(send).observe(document.body);document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href^="#"]');if(!a)return;var id=decodeURIComponent(a.getAttribute('href').slice(1));var t=id&&document.getElementById(id);if(!t)return;ev.preventDefault();if(a.closest('#toc'))document.querySelectorAll('#toc a').forEach(function(x){x.classList.toggle('cur',x===a)});parent.postMessage({type:'uc-scroll',top:t.getBoundingClientRect().top+window.scrollY,id:id},'*')},true);window.addEventListener('load',send);setTimeout(send,1500);}
 
   var D='०१२३४५६७८९';
   function dn(s){return String(s).replace(/[0-9]/g,function(d){return D[d]})}
